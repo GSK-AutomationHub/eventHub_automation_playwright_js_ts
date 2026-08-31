@@ -1,10 +1,12 @@
 import {test,expect} from '@playwright/test'
 
-import { loginToEventHub } from './eventHub-helper.js'
+import { loginToEventHub } from './helper.js'
+
+test.beforeAll(async ({page})=>{
+    await loginToEventHub(page, 'josefm@yahoo.com', 'Test@1234')
+})
 
 test('Create New Booking',async ({page}) =>{
-
-    await loginToEventHub(page);
     await page.goto('https://eventhub.rahulshettyacademy.com/admin/events');
     await page.locator('#event-title-input').fill('Test Conference');
     await page.getByPlaceholder('Describe the event…').fill('Sample description')
